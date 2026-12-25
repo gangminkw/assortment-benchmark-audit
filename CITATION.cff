@@ -1,0 +1,117 @@
+cff-version: 1.2.0
+message: "If you use this software or benchmark audit in your research, please cite it using this metadata."
+title: "Exact C++20 Assortment Optimization & Audit of wch444/Assortment-Benchmark"
+type: software
+authors:
+  - family-names: "Kwon"
+    given-names: "Gangmin"
+version: "1.0.1"
+date-released: "2026-12-26"
+repository-code: "https://github.com/gangminkw/assortment-benchmark-audit"
+url: "https://github.com/gangminkw/assortment-benchmark-audit"
+abstract: >-
+  Exact C++20 solvers and reproducible audit for wch444/Assortment-Benchmark
+  (Guo et al., 2025; commit 06107bf). Implements Dinkelbach fractional
+  programming with 2D upper-hull branch-and-bound to certify all 971 Nested
+  Logit instances to IEEE-754 double-precision optimality (max relative gap
+  2.01e-08%), improving 39 stored best values across 19 distinct instances
+  (up to +0.1039%). Independently confirms the 2-unique-column structure of
+  all 628 MMNL instances (Baek, 2026), documents a product-index ordering
+  mismatch across all 971 NL best_ass records and RNG seed-reuse coupling
+  between gamma and vi0, and validates via 2,027 ASan/UBSan tests in CI.
+keywords:
+  - assortment optimization
+  - nested logit
+  - mixed multinomial logit
+  - branch-and-bound
+  - Dinkelbach fractional programming
+  - benchmark audit
+  - operations research
+  - quantitative marketing
+references:
+  - type: article
+    title: "Solving Assortment Optimization with First-Order Methods and Neural Networks: A Computational Framework and Public Benchmark"
+    authors:
+      - family-names: "Guo"
+        given-names: "Q."
+      - family-names: "Lagzi"
+        given-names: "S."
+      - family-names: "Wang"
+        given-names: "C."
+      - family-names: "Chen"
+        given-names: "N."
+      - family-names: "Gallego"
+        given-names: "G."
+      - family-names: "Kunnumkal"
+        given-names: "S."
+      - family-names: "Wang"
+        given-names: "Y."
+      - family-names: "Yu"
+        given-names: "L."
+    year: 2025
+    url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5671592"
+  - type: article
+    title: "LLMs Can Design Near-Optimal OR Algorithms"
+    authors:
+      - family-names: "Baek"
+        given-names: "Jackie"
+    year: 2026
+    identifiers:
+      - type: other
+        value: "arXiv:2608.27296"
+  - type: article
+    title: "An exact method for assortment optimization under the nested-logit model"
+    authors:
+      - family-names: "Alfandari"
+        given-names: "Laurent"
+      - family-names: "Hassanzadeh"
+        given-names: "Ali"
+      - family-names: "Ljubić"
+        given-names: "Ivana"
+    journal: "European Journal of Operational Research"
+    volume: 291
+    issue: 3
+    start: 830
+    end: 845
+    year: 2021
+  - type: article
+    title: "Assortment optimization under variants of the nested logit model"
+    authors:
+      - family-names: "Davis"
+        given-names: "James M."
+      - family-names: "Gallego"
+        given-names: "Guillermo"
+      - family-names: "Topaloglu"
+        given-names: "Huseyin"
+    journal: "Operations Research"
+    volume: 62
+    issue: 2
+    start: 250
+    end: 273
+    year: 2014
+  - type: article
+    title: "New bounds for cardinality-constrained assortment optimization under the nested logit model"
+    authors:
+      - family-names: "Kunnumkal"
+        given-names: "Sumit"
+    journal: "Operations Research"
+    volume: 71
+    issue: 4
+    start: 1112
+    end: 1119
+    year: 2023
+  - type: article
+    title: "A conic integer optimization approach to the constrained assortment problem under the mixed multinomial logit model"
+    authors:
+      - family-names: "Şen"
+        given-names: "Alper"
+      - family-names: "Atamtürk"
+        given-names: "Alper"
+      - family-names: "Kaminsky"
+        given-names: "Philip"
+    journal: "Operations Research"
+    volume: 66
+    issue: 4
+    start: 994
+    end: 1003
+    year: 2018
