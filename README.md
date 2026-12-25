@@ -1,6 +1,7 @@
 # Exact C++20 Assortment Optimization & Audit of `wch444/Assortment-Benchmark`
 
 [![Verify Solvers & Benchmarks](https://github.com/gangminkw/assortment-benchmark-audit/actions/workflows/verify.yml/badge.svg)](https://github.com/gangminkw/assortment-benchmark-audit/actions/workflows/verify.yml)
+[![DOI](https://zenodo.org/badge/github/1511678979.svg)](https://doi.org/10.5281/zenodo.25638333)
 
 **Exact C++20 solvers certifying all 971 Nested Logit instances to IEEE-754 double-precision optimality (`max rel gap 2.01e-08%`), independently confirming the known 2-unique-column structure across all 628 MMNL instances (Baek, 2026), improving 39 stored NL best values (19 distinct instances), tracing bit-exact upstream data mismatches, and validating via ASan/UBSan tests in GitHub Actions CI.**
 

@@ -273,68 +273,114 @@ def build_fig3_strategy_case(nl_res):
     ro1 = ro_mask_same_k(p, int(opt_mask.sum()))
     ro2 = ro_mask_same_k(p2, int(opt_mask2.sum()))
 
-    W, H = 960, 440
+    W, H = 1040, 540
     parts = [svg_header(W, H, "#ffffff")]
-    parts.append('<text x="32" y="34" font-size="18.5" font-weight="700" fill="#0f172a">Strategic Insight: Why Revenue-Ordered Merchandising Leaves Money on the Table</text>')
-    parts.append('<text x="32" y="55" font-size="12" fill="#475569">Optimal assortments deliberately drop low-utility prestige SKUs and swap in higher-utility traffic drivers to lift total nest conversion</text>')
+    # Outer subtle border
+    parts.append(f'<rect x="1" y="1" width="{W-2}" height="{H-2}" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" rx="10"/>')
+    # Header
+    parts.append('<text x="40" y="42" font-size="21" font-weight="700" fill="#0f172a">Why Revenue-Ordered Merchandising Leaves Money on the Table</text>')
+    parts.append('<text x="40" y="66" font-size="12.5" fill="#475569">Exact C++20 Nested Logit optima vs. Revenue-Ordered (RO) assortments on wch444/Assortment-Benchmark</text>')
+
+    nest_ro_1 = float(rec.get("ro_rev", rec["exact_rev"]))
+    nest_ro_2 = float(rec2.get("ro_rev", rec2["exact_rev"]))
+    gain_ro_1 = (rec["exact_rev"] - nest_ro_1) / nest_ro_1 * 100.0
+    gain_ro_2 = (rec2["exact_rev"] - nest_ro_2) / nest_ro_2 * 100.0
 
     cases = [
-        (f"Case A: #1 Record — 25_20 seed=58, Nest 8 (γ={gam:.2f}, v_i0={vi0:.2f})", 68, 392, v, p, opt_mask, ro1, rec["exact_rev"]),
-        (f"Case B: Card 0.1 — 25_10_0.1 seed=72, Nest 1 (γ={gam2:.2f}, v_i0={vi0_2:.2f})", 522, 392, v2, p2, opt_mask2, ro2, rec2["exact_rev"]),
+        (
+            "Case A · Largest Gain vs. Stored Best (+0.104%)",
+            f"25_20, seed=58, Nest 8 (γ={gam:.2f}, vᵢ₀={vi0:.2f}) · OPT +{gain_ro_1:.2f}% vs. nest-RO",
+            "Swap: drop #8 (p=6.85, v=2.32) → add #6 (p=6.84, v=1.32)",
+            "Non-RUM (γ > 1): below R* = 7.66, lower utility cuts cannibalization.",
+            74, 426, v, p, opt_mask, ro1, rec["exact_rev"],
+            {8: (11, 4, "start"), 6: (-10, 4, "end")},
+        ),
+        (
+            "Case B · Tight Shelf Space (cap = 10%)",
+            f"25_10_0.1, seed=72, Nest 1 (γ={gam2:.2f}, vᵢ₀={vi0_2:.2f}) · OPT +{gain_ro_2:.2f}% vs. nest-RO",
+            "Swap: drop #0 (p=9.95, v=0.07) → add #6 (p=8.05, v=1.84)",
+            f"Traffic-driver swap: {v2[6]/v2[0]:.0f}× higher utility lifts overall nest conversion.",
+            572, 426, v2, p2, opt_mask2, ro2, rec2["exact_rev"],
+            {0: (11, -3, "start"), 6: (11, 4, "start")},
+        ),
     ]
-    mt, ph = 104, 256
-    for title, px, pw, vv, pp, om, rm, lam in cases:
+    mt, ph = 126, 252
+    for ctitle, csub, swap_line, insight_line, px, pw, vv, pp, om, rm, lam, label_offsets in cases:
         vmax = float(vv.max()) * 1.08
         pmax = float(pp.max()) * 1.08
-        parts.append(f'<rect x="{px}" y="{mt}" width="{pw}" height="{ph}" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>')
-        parts.append(f'<text x="{px + pw/2:.1f}" y="{mt - 12}" font-size="12" font-weight="600" fill="#0f172a" text-anchor="middle">{html.escape(title)}</text>')
+        parts.append(f'<text x="{px + pw/2:.1f}" y="{mt - 30}" font-size="13.5" font-weight="700" fill="#0f172a" text-anchor="middle">{html.escape(ctitle)}</text>')
+        parts.append(f'<text x="{px + pw/2:.1f}" y="{mt - 12}" font-size="11" fill="#475569" text-anchor="middle">{html.escape(csub)}</text>')
+        parts.append(f'<rect x="{px}" y="{mt}" width="{pw}" height="{ph}" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" rx="3"/>')
 
-        # Threshold price line y = lam
-        y_lam = mt + ph - (lam / pmax) * ph
-        parts.append(f'<line x1="{px}" y1="{y_lam:.1f}" x2="{px+pw}" y2="{y_lam:.1f}" stroke="#94a3b8" stroke-dasharray="5,4" stroke-width="1.2"/>')
-        parts.append(f'<text x="{px+pw-6}" y="{y_lam-5:.1f}" font-size="9.5" fill="#475569" text-anchor="end">R* = {lam:.2f}</text>')
-
-        # Axis ticks
+        # Subtle gridlines + axis ticks
         for f in (0.0, 0.25, 0.5, 0.75, 1.0):
             xx = px + f * pw
             yy = mt + ph - f * ph
+            if 0.0 < f < 1.0:
+                parts.append(f'<line x1="{xx:.1f}" y1="{mt}" x2="{xx:.1f}" y2="{mt+ph}" stroke="#e2e8f0" stroke-width="0.8"/>')
+                parts.append(f'<line x1="{px}" y1="{yy:.1f}" x2="{px+pw}" y2="{yy:.1f}" stroke="#e2e8f0" stroke-width="0.8"/>')
             parts.append(f'<text x="{xx:.1f}" y="{mt+ph+16}" font-size="10" fill="#64748b" text-anchor="middle">{f*vmax:.1f}</text>')
             parts.append(f'<text x="{px-8}" y="{yy+3.5:.1f}" font-size="10" fill="#64748b" text-anchor="end">{f*pmax:.1f}</text>')
+
+        # Threshold price line y = lam
+        y_lam = mt + ph - (lam / pmax) * ph
+        parts.append(f'<line x1="{px}" y1="{y_lam:.1f}" x2="{px+pw}" y2="{y_lam:.1f}" stroke="#64748b" stroke-dasharray="5,4" stroke-width="1.3"/>')
+        parts.append(f'<text x="{px+pw-8}" y="{y_lam-6:.1f}" font-size="10" font-weight="600" fill="#334155" text-anchor="end">R* = {lam:.2f}</text>')
+
         parts.append(f'<text x="{px+pw/2:.1f}" y="{mt+ph+34}" font-size="11" font-weight="600" fill="#334155" text-anchor="middle">Customer Utility (v_ij)</text>')
         if px < 200:
             parts.append(f'<text transform="translate(26,{mt+ph/2:.1f}) rotate(-90)" font-size="11" font-weight="600" fill="#334155" text-anchor="middle">Unit Price (p_ij)</text>')
 
-        # Plot points by status
+        # Plot unselected first, kept second, highlighted swaps on top
+        for j in range(len(vv)):
+            cx = px + (vv[j] / vmax) * pw
+            cy = mt + ph - (pp[j] / pmax) * ph
+            if not bool(om[j]) and not bool(rm[j]):
+                parts.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="3.6" fill="#cbd5e1"/>')
+        for j in range(len(vv)):
+            cx = px + (vv[j] / vmax) * pw
+            cy = mt + ph - (pp[j] / pmax) * ph
+            if bool(om[j]) and bool(rm[j]):
+                parts.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="5.5" fill="#0f766e" stroke="#ffffff" stroke-width="1.2"/>')
         for j in range(len(vv)):
             cx = px + (vv[j] / vmax) * pw
             cy = mt + ph - (pp[j] / pmax) * ph
             in_opt = bool(om[j])
             in_ro = bool(rm[j])
-            if in_opt and in_ro:
-                parts.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="5.2" fill="#0f766e" stroke="#ffffff" stroke-width="1"/>')
-            elif in_opt and not in_ro:
-                parts.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="6.8" fill="#0284c7" stroke="#0f172a" stroke-width="1.3"/>')
-                parts.append(f'<text x="{cx+8:.1f}" y="{cy+4:.1f}" font-size="9.5" font-weight="700" fill="#0284c7">+{j}</text>')
+            if in_opt and not in_ro:
+                dx, dy, anch = label_offsets.get(j, (10, 4, "start"))
+                parts.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="7.2" fill="#0284c7" stroke="#0f172a" stroke-width="1.4"/>')
+                parts.append(f'<text x="{cx+dx:.1f}" y="{cy+dy:.1f}" font-size="10.5" font-weight="700" fill="#0369a1" text-anchor="{anch}">+{j}</text>')
             elif (not in_opt) and in_ro:
-                parts.append(f'<rect x="{cx-5.5:.1f}" y="{cy-5.5:.1f}" width="11" height="11" fill="#ef4444" stroke="#7f1d1d" stroke-width="1.1" transform="rotate(45 {cx:.1f} {cy:.1f})"/>')
-                parts.append(f'<text x="{cx+8:.1f}" y="{cy-4:.1f}" font-size="9.5" font-weight="700" fill="#dc2626">-{j}</text>')
-            else:
-                parts.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="3.4" fill="#cbd5e1"/>')
+                dx, dy, anch = label_offsets.get(j, (10, -4, "start"))
+                parts.append(f'<rect x="{cx-5.8:.1f}" y="{cy-5.8:.1f}" width="11.6" height="11.6" fill="#ef4444" stroke="#7f1d1d" stroke-width="1.2" transform="rotate(45 {cx:.1f} {cy:.1f})"/>')
+                parts.append(f'<text x="{cx+dx:.1f}" y="{cy+dy:.1f}" font-size="10.5" font-weight="700" fill="#b91c1c" text-anchor="{anch}">−{j}</text>')
 
-    # Shared Legend at bottom
-    ly = H - 22
+        # Clean callout card beneath each plot
+        cy_box = mt + ph + 46
+        parts.append(f'<rect x="{px}" y="{cy_box}" width="{pw}" height="44" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1" rx="6"/>')
+        parts.append(f'<text x="{px+12}" y="{cy_box+18}" font-size="10.8" font-weight="700" fill="#0f172a">{html.escape(swap_line)}</text>')
+        parts.append(f'<text x="{px+12}" y="{cy_box+35}" font-size="10.3" fill="#475569">{html.escape(insight_line)}</text>')
+
+    # Shared Legend
+    ly = 491
     items = [
-        (110, "#0f766e", "circle", "Kept by both RO & OPT"),
-        (300, "#0284c7", "circle", "Added by OPT (Traffic Driver)"),
-        (515, "#ef4444", "diamond", "Dropped by OPT (Low-Utility Prestige)"),
-        (765, "#cbd5e1", "circle", "Unselected SKUs"),
+        (170, "#0f766e", "circle", "Kept by both RO & OPT"),
+        (395, "#0284c7", "circle", "Added by OPT (+SKU)"),
+        (600, "#ef4444", "diamond", "Dropped by OPT (−SKU)"),
+        (805, "#cbd5e1", "circle", "Unselected SKUs"),
     ]
     for lx, col, shp, txt in items:
         if shp == "circle":
-            parts.append(f'<circle cx="{lx}" cy="{ly-4}" r="5" fill="{col}"/>')
+            parts.append(f'<circle cx="{lx}" cy="{ly-4}" r="5.2" fill="{col}" stroke="#ffffff" stroke-width="0.8"/>')
         else:
-            parts.append(f'<rect x="{lx-4.5}" y="{ly-8.5}" width="9" height="9" fill="{col}" transform="rotate(45 {lx} {ly-4})"/>')
-        parts.append(f'<text x="{lx+10}" y="{ly}" font-size="11" font-weight="500" fill="#1e293b">{txt}</text>')
+            parts.append(f'<rect x="{lx-4.8}" y="{ly-8.8}" width="9.6" height="9.6" fill="{col}" stroke="#7f1d1d" stroke-width="0.8" transform="rotate(45 {lx} {ly-4})"/>')
+        parts.append(f'<text x="{lx+11}" y="{ly}" font-size="11.5" font-weight="500" fill="#1e293b">{html.escape(txt)}</text>')
+
+    # Footer attribution bar
+    parts.append(f'<line x1="40" y1="506" x2="{W-40}" y2="506" stroke="#e2e8f0" stroke-width="1"/>')
+    parts.append('<text x="40" y="525" font-size="10.5" fill="#475569"><tspan font-weight="700" fill="#0f172a">Analysis &amp; C++20 Solver: Gangmin Kwon</tspan> · github.com/gangminkw/assortment-benchmark-audit</text>')
+    parts.append(f'<text x="{W-40}" y="525" font-size="10.5" fill="#64748b" text-anchor="end">Data: wch444/Assortment-Benchmark (Guo et al., 2025) · v1.0.1</text>')
 
     parts.append("</svg>")
     out = os.path.join(FIG_DIR, "fig3_marketing_strategy_case.svg")
