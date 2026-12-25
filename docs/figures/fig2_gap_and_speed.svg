@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="440" viewBox="0 0 960 440" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif"><rect width="960" height="440" fill="#ffffff" rx="8"/>
+<text x="32" y="36" font-size="19" font-weight="700" fill="#0f172a">Exact Solve Speed Across All 1,599 Benchmark Instances</text>
+<text x="32" y="58" font-size="12.5" fill="#475569">NL (971/971): double-precision certified optimality   |   MMNL (628/628): exact 2-block reduction — mean &amp; max C++20 runtime (ms)</text>
+<text x="320.0" y="86" font-size="13" font-weight="600" fill="#1e293b" text-anchor="middle">Mean Runtime per Instance (ms)</text>
+<line x1="150.0" y1="100" x2="150.0" y2="372" stroke="#e2e8f0" stroke-width="1"/>
+<text x="150.0" y="390" font-size="10.5" fill="#64748b" text-anchor="middle">0.00</text>
+<line x1="218.0" y1="100" x2="218.0" y2="372" stroke="#e2e8f0" stroke-width="1"/>
+<text x="218.0" y="390" font-size="10.5" fill="#64748b" text-anchor="middle">1.00</text>
+<line x1="286.0" y1="100" x2="286.0" y2="372" stroke="#e2e8f0" stroke-width="1"/>
+<text x="286.0" y="390" font-size="10.5" fill="#64748b" text-anchor="middle">2.00</text>
+<line x1="354.0" y1="100" x2="354.0" y2="372" stroke="#e2e8f0" stroke-width="1"/>
+<text x="354.0" y="390" font-size="10.5" fill="#64748b" text-anchor="middle">3.00</text>
+<line x1="422.0" y1="100" x2="422.0" y2="372" stroke="#e2e8f0" stroke-width="1"/>
+<text x="422.0" y="390" font-size="10.5" fill="#64748b" text-anchor="middle">4.00</text>
+<line x1="490.0" y1="100" x2="490.0" y2="372" stroke="#e2e8f0" stroke-width="1"/>
+<text x="490.0" y="390" font-size="10.5" fill="#64748b" text-anchor="middle">5.00</text>
+<line x1="150" y1="100" x2="150" y2="372" stroke="#334155" stroke-width="1.2"/>
+<rect x="150" y="106.8" width="2.4" height="20.4" fill="#6366f1" rx="3"/>
+<text x="158.4" y="121.0" font-size="10.5" font-weight="600" fill="#0f172a">0.035 ms</text>
+<text x="140" y="121.0" font-size="11.5" font-weight="500" fill="#1e293b" text-anchor="end">MMNL Unc RS2 (n=70)</text>
+<rect x="150" y="140.8" width="2.2" height="20.4" fill="#6366f1" rx="3"/>
+<text x="158.2" y="155.0" font-size="10.5" font-weight="600" fill="#0f172a">0.032 ms</text>
+<text x="140" y="155.0" font-size="11.5" font-weight="500" fill="#1e293b" text-anchor="end">MMNL Unc RS4 (n=86)</text>
+<rect x="150" y="174.8" width="2.0" height="20.4" fill="#6366f1" rx="3"/>
+<text x="158.0" y="189.0" font-size="10.5" font-weight="600" fill="#0f172a">0.010 ms</text>
+<text x="140" y="189.0" font-size="11.5" font-weight="500" fill="#1e293b" text-anchor="end">MMNL Card RS2 (n=214)</text>
+<rect x="150" y="208.8" width="2.0" height="20.4" fill="#6366f1" rx="3"/>
+<text x="158.0" y="223.0" font-size="10.5" font-weight="600" fill="#0f172a">0.010 ms</text>
+<text x="140" y="223.0" font-size="11.5" font-weight="500" fill="#1e293b" text-anchor="end">MMNL Card RS4 (n=258)</text>
+<rect x="150" y="242.8" width="92.5" height="20.4" fill="#0f766e" rx="3"/>
+<text x="248.5" y="257.0" font-size="10.5" font-weight="600" fill="#0f172a">1.360 ms</text>
+<text x="140" y="257.0" font-size="11.5" font-weight="500" fill="#1e293b" text-anchor="end">NL Unc U(0,1) (n=139)</text>
+<rect x="150" y="276.8" width="83.2" height="20.4" fill="#0f766e" rx="3"/>
+<text x="239.2" y="291.0" font-size="10.5" font-weight="600" fill="#0f172a">1.223 ms</text>
+<text x="140" y="291.0" font-size="11.5" font-weight="500" fill="#1e293b" text-anchor="end">NL Unc U(3,4) (n=143)</text>
+<rect x="150" y="310.8" width="238.3" height="20.4" fill="#0f766e" rx="3"/>
+<text x="394.3" y="325.0" font-size="10.5" font-weight="600" fill="#0f172a">3.504 ms</text>
+<text x="140" y="325.0" font-size="11.5" font-weight="500" fill="#1e293b" text-anchor="end">NL Card U(0,1) (n=345)</text>
+<rect x="150" y="344.8" width="263.1" height="20.4" fill="#0f766e" rx="3"/>
+<text x="419.1" y="359.0" font-size="10.5" font-weight="600" fill="#0f172a">3.869 ms</text>
+<text x="140" y="359.0" font-size="11.5" font-weight="500" fill="#1e293b" text-anchor="end">NL Card U(3,4) (n=344)</text>
+<text x="735.0" y="86" font-size="13" font-weight="600" fill="#1e293b" text-anchor="middle">Worst-Case (Max) Runtime (ms)</text>
+<line x1="565.0" y1="100" x2="565.0" y2="372" stroke="#e2e8f0" stroke-width="1"/>
+<text x="565.0" y="390" font-size="10.5" fill="#64748b" text-anchor="middle">0.00</text>
+<line x1="633.0" y1="100" x2="633.0" y2="372" stroke="#e2e8f0" stroke-width="1"/>
+<text x="633.0" y="390" font-size="10.5" fill="#64748b" text-anchor="middle">6.00</text>
+<line x1="701.0" y1="100" x2="701.0" y2="372" stroke="#e2e8f0" stroke-width="1"/>
+<text x="701.0" y="390" font-size="10.5" fill="#64748b" text-anchor="middle">12.00</text>
+<line x1="769.0" y1="100" x2="769.0" y2="372" stroke="#e2e8f0" stroke-width="1"/>
+<text x="769.0" y="390" font-size="10.5" fill="#64748b" text-anchor="middle">18.00</text>
+<line x1="837.0" y1="100" x2="837.0" y2="372" stroke="#e2e8f0" stroke-width="1"/>
+<text x="837.0" y="390" font-size="10.5" fill="#64748b" text-anchor="middle">24.00</text>
+<line x1="905.0" y1="100" x2="905.0" y2="372" stroke="#e2e8f0" stroke-width="1"/>
+<text x="905.0" y="390" font-size="10.5" fill="#64748b" text-anchor="middle">30.00</text>
+<line x1="565" y1="100" x2="565" y2="372" stroke="#334155" stroke-width="1.2"/>
+<rect x="565" y="106.8" width="2.0" height="20.4" fill="#6366f1" rx="3"/>
+<text x="573.0" y="121.0" font-size="10.5" font-weight="600" fill="#0f172a">0.132 ms</text>
+<rect x="565" y="140.8" width="2.0" height="20.4" fill="#6366f1" rx="3"/>
+<text x="573.0" y="155.0" font-size="10.5" font-weight="600" fill="#0f172a">0.126 ms</text>
+<rect x="565" y="174.8" width="2.0" height="20.4" fill="#6366f1" rx="3"/>
+<text x="573.0" y="189.0" font-size="10.5" font-weight="600" fill="#0f172a">0.077 ms</text>
+<rect x="565" y="208.8" width="2.0" height="20.4" fill="#6366f1" rx="3"/>
+<text x="573.0" y="223.0" font-size="10.5" font-weight="600" fill="#0f172a">0.070 ms</text>
+<rect x="565" y="242.8" width="56.5" height="20.4" fill="#0f766e" rx="3"/>
+<text x="627.5" y="257.0" font-size="10.5" font-weight="600" fill="#0f172a">4.989 ms</text>
+<rect x="565" y="276.8" width="75.3" height="20.4" fill="#0f766e" rx="3"/>
+<text x="646.3" y="291.0" font-size="10.5" font-weight="600" fill="#0f172a">6.642 ms</text>
+<rect x="565" y="310.8" width="279.5" height="20.4" fill="#0f766e" rx="3"/>
+<text x="850.5" y="325.0" font-size="10.5" font-weight="600" fill="#0f172a">24.663 ms</text>
+<rect x="565" y="344.8" width="248.4" height="20.4" fill="#0f766e" rx="3"/>
+<text x="819.4" y="359.0" font-size="10.5" font-weight="600" fill="#0f172a">21.918 ms</text>
+<rect x="32" y="394" width="896" height="30" fill="#f1f5f9" rx="6"/>
+<text x="480" y="413" font-size="11.5" font-weight="600" fill="#0f172a" text-anchor="middle">MMNL (Indigo): 628/628 Exact 2-Block Reduction (0.011–0.038 ms mean)   |   NL (Teal): 971/971 Dinkelbach + 2D Upper-Hull B&amp;B (1.19–3.71 ms mean, max rel gap 2.01e-08%)</text>
+</svg>

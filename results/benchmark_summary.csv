@@ -1,0 +1,9 @@
+dataset,model,instances,proven_optimal,upstream_open_ub_gaps,new_records_gt_1e5,new_records_gt_1e4,max_gain_pct,non_ro_optimal_count,mean_time_ms,max_time_ms,mean_nodes
+mmnl_unconstrained_RS2_data.json,MMNL,70,70,N/A,0,0,0.000000,N/A,0.035,0.132,0
+mmnl_unconstrained_RS4_data.json,MMNL,86,86,N/A,0,0,0.000000,N/A,0.032,0.126,0
+mmnl_card_RS2_data.json,MMNL,214,214,N/A,0,0,0.000000,N/A,0.010,0.077,0
+mmnl_card_RS4_data.json,MMNL,258,258,N/A,0,0,0.000000,N/A,0.010,0.070,0
+nl_unconstrained_01_data.json,NL,139,139,110,11,9,0.1039,14,1.360,4.989,1014.3
+nl_unconstrained_34_data.json,NL,143,143,65,2,1,0.0025,2,1.223,6.642,875.0
+nl_card_01_data.json,NL,345,345,266,23,19,0.1039,141,3.504,24.663,1591.1
+nl_card_34_data.json,NL,344,344,148,3,2,0.0037,203,3.869,21.918,1612.0

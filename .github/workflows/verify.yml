@@ -1,0 +1,37 @@
+name: Verify Solvers & Benchmarks
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python dependencies
+        run: pip install numpy
+
+      - name: Build C++20 solvers (-O3 -Wall -Wextra -Werror)
+        run: make build CXX=g++
+
+      - name: Run adversarial exhaustive tests (Release + ASan/UBSan)
+        run: make test-adversarial CXX=g++
+
+      - name: Fetch upstream wch444/Assortment-Benchmark
+        run: make fetch
+
+      - name: Solve all 1,599 official instances & run independent verification
+        run: make verify
+
+      - name: Run RUM-compatible NL (240) & full-rank MMNL (60) extensions
+        run: make benchmark-extensions

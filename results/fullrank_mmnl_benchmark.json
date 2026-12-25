@@ -1,0 +1,121 @@
+{
+  "rank2_crosscheck": {
+    "checked": 30,
+    "exact_hits": 30,
+    "max_gap_pct": 5.80322275766425e-14
+  },
+  "fullrank_benchmark": {
+    "total_instances": 60,
+    "max_eval_err": 1.3322676295501878e-15,
+    "groups": {
+      "dense_random_n100_m25_cap0.2": {
+        "count": 5,
+        "mean_lift_vs_ro_pct": 0.16138992519557488,
+        "max_lift_vs_ro_pct": 0.21156918173804803,
+        "mean_lift_vs_ls1_pct": 1.0753376707655061e-16,
+        "max_lift_vs_ls1_pct": 4.096881262751717e-14,
+        "beat_ls1_count": 0,
+        "mean_ils_ms": 1.7996834
+      },
+      "dense_random_n100_m25_cap0.5": {
+        "count": 5,
+        "mean_lift_vs_ro_pct": 0.009381377682101547,
+        "max_lift_vs_ro_pct": 0.040146068954310686,
+        "mean_lift_vs_ls1_pct": 0.0,
+        "max_lift_vs_ls1_pct": 0.0,
+        "beat_ls1_count": 0,
+        "mean_ils_ms": 1.9857418000000002
+      },
+      "dense_random_n200_m50_cap0.2": {
+        "count": 5,
+        "mean_lift_vs_ro_pct": 0.010503549555313667,
+        "max_lift_vs_ro_pct": 0.021799609153149494,
+        "mean_lift_vs_ls1_pct": 0.0,
+        "max_lift_vs_ls1_pct": 0.0,
+        "beat_ls1_count": 0,
+        "mean_ils_ms": 13.7924502
+      },
+      "dense_random_n200_m50_cap0.5": {
+        "count": 5,
+        "mean_lift_vs_ro_pct": 0.002681607381540814,
+        "max_lift_vs_ro_pct": 0.013408036907775433,
+        "mean_lift_vs_ls1_pct": 1.0939507081377267e-14,
+        "max_lift_vs_ls1_pct": 5.469753540688633e-14,
+        "beat_ls1_count": 0,
+        "mean_ils_ms": 15.6624584
+      },
+      "dense_random_n50_m25_cap0.2": {
+        "count": 5,
+        "mean_lift_vs_ro_pct": 0.1976098656764853,
+        "max_lift_vs_ro_pct": 0.5770623597511432,
+        "mean_lift_vs_ls1_pct": 0.0,
+        "max_lift_vs_ls1_pct": 0.0,
+        "beat_ls1_count": 0,
+        "mean_ils_ms": 0.44956680000000004
+      },
+      "dense_random_n50_m25_cap0.5": {
+        "count": 5,
+        "mean_lift_vs_ro_pct": 0.0010401160140984579,
+        "max_lift_vs_ro_pct": 0.00520058007049229,
+        "mean_lift_vs_ls1_pct": -8.256717028134796e-15,
+        "max_lift_vs_ls1_pct": 0.0,
+        "beat_ls1_count": 0,
+        "mean_ils_ms": 0.603025
+      },
+      "sparse_hard_n100_m100_cap0.2": {
+        "count": 5,
+        "mean_lift_vs_ro_pct": 13.309230284975579,
+        "max_lift_vs_ro_pct": 19.253783847690716,
+        "mean_lift_vs_ls1_pct": 0.20657673330803822,
+        "max_lift_vs_ls1_pct": 0.5706501840203931,
+        "beat_ls1_count": 3,
+        "mean_ils_ms": 24.462091599999997
+      },
+      "sparse_hard_n100_m100_cap0.5": {
+        "count": 5,
+        "mean_lift_vs_ro_pct": 0.7367472008610785,
+        "max_lift_vs_ro_pct": 1.6242747871912908,
+        "mean_lift_vs_ls1_pct": -2.6128001682431187e-16,
+        "max_lift_vs_ls1_pct": 5.0244150591741244e-14,
+        "beat_ls1_count": 0,
+        "mean_ils_ms": 20.673058400000002
+      },
+      "sparse_hard_n150_m150_cap0.2": {
+        "count": 5,
+        "mean_lift_vs_ro_pct": 12.599802657092166,
+        "max_lift_vs_ro_pct": 17.27544646394316,
+        "mean_lift_vs_ls1_pct": 0.07564723640934909,
+        "max_lift_vs_ls1_pct": 0.3240073295032333,
+        "beat_ls1_count": 4,
+        "mean_ils_ms": 103.0624918
+      },
+      "sparse_hard_n150_m150_cap0.5": {
+        "count": 5,
+        "mean_lift_vs_ro_pct": 0.6615950146753051,
+        "max_lift_vs_ro_pct": 1.2365166227727982,
+        "mean_lift_vs_ls1_pct": -1.2763022782123684e-14,
+        "max_lift_vs_ls1_pct": 0.0,
+        "beat_ls1_count": 0,
+        "mean_ils_ms": 95.9370248
+      },
+      "sparse_hard_n50_m50_cap0.2": {
+        "count": 5,
+        "mean_lift_vs_ro_pct": 8.903488714526944,
+        "max_lift_vs_ro_pct": 14.593869222437538,
+        "mean_lift_vs_ls1_pct": 0.29680383095225654,
+        "max_lift_vs_ls1_pct": 1.0797881228531019,
+        "beat_ls1_count": 3,
+        "mean_ils_ms": 1.3965246
+      },
+      "sparse_hard_n50_m50_cap0.5": {
+        "count": 5,
+        "mean_lift_vs_ro_pct": 0.5059768328986708,
+        "max_lift_vs_ro_pct": 1.0023519753656147,
+        "mean_lift_vs_ls1_pct": 1.235457824404958e-14,
+        "max_lift_vs_ls1_pct": 6.17728912202479e-14,
+        "beat_ls1_count": 0,
+        "mean_ils_ms": 2.0027334
+      }
+    }
+  }
+}

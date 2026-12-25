@@ -1,0 +1,101 @@
+{
+  "total_instances": 240,
+  "gamma_range": [
+    0.2,
+    0.8
+  ],
+  "proven_optimal": 240,
+  "max_certified_gap_pct": 1.1240578228338393e-09,
+  "max_eval_error": 3.552713678800501e-15,
+  "mean_time_ms": 1.6457262208333332,
+  "median_time_ms": 1.1116044999999999,
+  "max_time_ms": 7.718208,
+  "mean_nodes": 885.7791666666667,
+  "max_nodes": 3900,
+  "non_ro_optimal_count": 96,
+  "mean_ro_gap_pct": 3.730110840976506,
+  "max_ro_gap_pct": 38.62030245480079,
+  "wall_seconds": 1.059267282485962,
+  "by_group": {
+    "vi0_U01_cap0.1": {
+      "count": 30,
+      "proven": 30,
+      "beat_ro": 30,
+      "mean_time_ms": 1.9261373999999998,
+      "max_time_ms": 6.003333,
+      "mean_nodes": 813.0666666666667,
+      "mean_ro_gap_pct": 6.570279332569144,
+      "max_ro_gap_pct": 21.844820996579063
+    },
+    "vi0_U01_cap0.3": {
+      "count": 30,
+      "proven": 30,
+      "beat_ro": 6,
+      "mean_time_ms": 1.689539,
+      "max_time_ms": 4.021833,
+      "mean_nodes": 963.9333333333333,
+      "mean_ro_gap_pct": 0.1065067919425673,
+      "max_ro_gap_pct": 1.612951861643065
+    },
+    "vi0_U01_cap0.5": {
+      "count": 30,
+      "proven": 30,
+      "beat_ro": 0,
+      "mean_time_ms": 1.4906652333333337,
+      "max_time_ms": 3.869625,
+      "mean_nodes": 886.6666666666666,
+      "mean_ro_gap_pct": 0.0,
+      "max_ro_gap_pct": 0.0
+    },
+    "vi0_U01_cap1.0": {
+      "count": 30,
+      "proven": 30,
+      "beat_ro": 0,
+      "mean_time_ms": 1.1273638666666665,
+      "max_time_ms": 2.991333,
+      "mean_nodes": 886.6666666666666,
+      "mean_ro_gap_pct": 0.0,
+      "max_ro_gap_pct": 0.0
+    },
+    "vi0_U34_cap0.1": {
+      "count": 30,
+      "proven": 30,
+      "beat_ro": 30,
+      "mean_time_ms": 1.4037055666666665,
+      "max_time_ms": 4.651959,
+      "mean_nodes": 366.06666666666666,
+      "mean_ro_gap_pct": 22.512411939245457,
+      "max_ro_gap_pct": 38.62030245480079
+    },
+    "vi0_U34_cap0.3": {
+      "count": 30,
+      "proven": 30,
+      "beat_ro": 29,
+      "mean_time_ms": 2.7815431333333334,
+      "max_time_ms": 7.718208,
+      "mean_nodes": 1366.2333333333333,
+      "mean_ro_gap_pct": 0.6500082522821088,
+      "max_ro_gap_pct": 4.344545303011795
+    },
+    "vi0_U34_cap0.5": {
+      "count": 30,
+      "proven": 30,
+      "beat_ro": 1,
+      "mean_time_ms": 1.6144444333333332,
+      "max_time_ms": 4.037083,
+      "mean_nodes": 916.9333333333333,
+      "mean_ro_gap_pct": 0.0016804117727673492,
+      "max_ro_gap_pct": 0.050412353183020474
+    },
+    "vi0_U34_cap1.0": {
+      "count": 30,
+      "proven": 30,
+      "beat_ro": 0,
+      "mean_time_ms": 1.1324111333333335,
+      "max_time_ms": 2.874125,
+      "mean_nodes": 886.6666666666666,
+      "mean_ro_gap_pct": 0.0,
+      "max_ro_gap_pct": 0.0
+    }
+  }
+}
